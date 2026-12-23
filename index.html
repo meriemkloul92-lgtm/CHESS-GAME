@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chess Buddy</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--bg:#10131f;--card:#1d2234;--text:#f4f6ff;--light:#e8ecf7;--dark:#5a6b96;--accent:#6ee7c8}
+[data-theme=woman]{--bg:#fdeef4;--card:#fff;--text:#4a1d3a;--light:#fff4f8;--dark:#d77fa6;--accent:#f4a6c6}
+[data-theme=kids]{--bg:#7fd4ff;--card:#fff;--text:#24306b;--light:#fff3b0;--dark:#55c57a;--accent:#ffb02e}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;text-align:center;
+padding:calc(env(safe-area-inset-top) + 16px) 12px calc(env(safe-area-inset-bottom) + 16px);transition:.3s}
+main{max-width:min(480px,70vh);min-width:280px;margin:auto}
+.row{display:flex;gap:8px;margin:10px 0}
+select,button{flex:1;font:600 1rem system-ui;padding:12px 6px;border:0;border-radius:14px;background:var(--card);color:var(--text)}
+button{background:var(--accent);color:#1b1b2f;cursor:pointer}
+#status{font-weight:700;font-size:1.15rem;min-height:1.5em;margin:12px 0}
+#board{display:grid;grid-template-columns:repeat(8,1fr);border:6px solid var(--card);border-radius:14px;overflow:hidden;box-shadow:0 12px 30px #0004}
+.sq{aspect-ratio:1;flex:none;padding:0;border-radius:0;background:var(--light);font-size:clamp(1.7rem,min(9.5vw,6vh),3rem);line-height:1;position:relative}
+.sq.d{background:var(--dark)}
+.w{color:#fff;text-shadow:0 0 2px #000,0 0 2px #000,0 2px 3px #000}
+.b{color:#171726;text-shadow:0 0 2px #fff}
+.sel,.last{box-shadow:inset 0 0 0 4px var(--accent)}
+.hint::after{content:"";position:absolute;inset:36%;border-radius:50%;background:#1b1b2f66}
+.check{background:#ff6b6b!important}
+.wrap{position:relative}
+#arrow{position:absolute;inset:6px;width:calc(100% - 12px);height:calc(100% - 12px);pointer-events:none}
+.taken{min-height:2rem;font-size:1.5rem;letter-spacing:-2px;background:var(--card);border-radius:12px;margin:6px 0;padding:2px 8px;text-align:left}
+.taken span{font-size:1.5rem}
+#moveText{min-height:1.4em;margin-bottom:4px}
+#alert{display:none;position:fixed;inset:0;background:#000a;z-index:5;place-items:center;padding:24px}
+#alert div{background:var(--card);border-radius:24px;padding:28px;width:min(320px,100%);border:5px solid var(--accent)}
+#alert button{width:100%;margin-top:16px}
+</style>
+</head>
+<body>
+<main>
+  <h1>Chess Buddy</h1>
+  <div class="row">
+    <select id="mode" aria-label="Mode"><option value="ai">🤖 Vs machine</option><option value="two">👥 2 players</option></select>
+  </div>
+  <div class="row">
+    <select id="theme" aria-label="Theme"><option value="man">👨 Man</option><option value="woman">👩 Woman</option><option value="kids">🧒 Kids</option></select>
+    <select id="level" aria-label="Level"><option value="1">Easy</option><option value="2">Medium</option><option value="3">Hard</option></select>
+  </div>
+  <div id="status" aria-live="polite"></div>
+  <div id="moveText" aria-live="polite"></div>
+  <div class="taken" id="takenTop" aria-label="Pieces captured by black"></div>
+  <div class="wrap"><div id="board"></div><svg id="arrow" viewBox="0 0 8 8"></svg></div>
+  <div class="taken" id="takenBottom" aria-label="Pieces captured by white"></div>
+  <div class="row"><button id="undo">↩ Undo</button><button id="new">New game</button></div>
+</main>
+<div id="alert" role="alertdialog" aria-labelledby="alertText"><div><h2 id="alertText"></h2><button id="ok">OK</button></div></div>
+<script src="chess.js"></script>
+<script src="game.js"></script>
+<script>if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
